@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - Advanced Financial Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --secondary-gradient: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            --premium-blue: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(59, 130, 246, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --card-border: rgba(59, 130, 246, 0.08);
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(29, 78, 216, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(96, 165, 250, 0.04) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        /* Glass morphism effects */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--card-border);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Smooth animations */
+        .smooth-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 35px 80px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(120, 119, 198, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .tab-active { 
+            background: var(--premium-blue);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 10px 30px rgba(59, 130, 246, 0.3),
+                0 0 20px rgba(29, 78, 216, 0.2);
+            color: #ffffff !important;
+        }
+        
+        .gradient-bg { background: var(--primary-gradient); }
+        .gradient-secondary { background: var(--secondary-gradient); }
+        .gradient-success { background: var(--success-gradient); }
+        
+        /* Enhanced form inputs */
+        .smart-input {
+            transition: all 0.3s ease;
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a202c;
+        }
+        
+        .smart-input:focus {
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 10px 25px rgba(59, 130, 246, 0.15),
+                0 0 20px rgba(29, 78, 216, 0.1);
+        }
+        
+        .smart-input::placeholder {
+            color: #a0aec0;
+        }
+        
+        /* Loading animations */
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        /* Smart table styles */
+        .smart-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .smart-table th {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(29, 78, 216, 0.1) 100%);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            color: #3b82f6;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .smart-table tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+            transform: scale(1.01);
+        }
+        
+        /* Status indicators */
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        .status-positive { background: #10b981; }
+        .status-negative { background: #ef4444; }
+        .status-neutral { background: #6b7280; }
+        
+        /* Smart buttons */
+        .smart-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .smart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .smart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .smart-btn:hover::before {
+            left: 100%;
+        }
+        
+        /* Database status indicator */
+        .db-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .db-connected {
+            background: var(--success-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+        
+        .db-error {
+            background: var(--secondary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        /* Print styles */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; }
+            .glass-card { background: white !important; box-shadow: none !important; }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+            .mobile-full { width: 100%; }
+            .mobile-text-sm { font-size: 14px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Database Status Indicator -->
+    <div id="dbStatus" class="db-status db-connected">
+        <span class="status-indicator status-positive"></span>
+        Database Connected
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="glass-card rounded-xl p-8 text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-gray-700 font-medium">Processing...</p>
+        </div>
+    </div>
+
+    <!-- Enhanced Header -->
+    <header class="bg-blue-600 text-white shadow-2xl">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div>
+                        <h1 class="text-3xl font-bold text-white">
+                            FinTrack
+                        </h1>
+                        <p class="text-blue-100 text-sm font-medium">Advanced Financial Management</p>
+                        <p class="text-blue-200 text-xs" id="lastSync">Last synced: Never</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-blue-100 font-medium">Current Balance</p>
+                    <p class="text-3xl font-bold text-white" id="currentBalance">₹0.00</p>
+                    <div class="flex items-center justify-end mt-2 space-x-2">
+                        <span class="status-indicator" id="balanceIndicator"></span>
+                        <span class="text-xs text-blue-200" id="balanceStatus">Balanced</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enhanced Navigation -->
+    <nav class="glass-card shadow-lg border-0 no-print">
+        <div class="container mx-auto px-6">
+            <div class="flex overflow-x-auto space-x-2 py-4">
+                <button class="tab-btn tab-active px-6 py-3 text-sm font-semibold whitespace-nowrap text-white rounded-xl smooth-transition smart-btn" data-tab="dashboard">
+                    Dashboard
+                </button>
+                <button class="tab-btn px-6 py-3 text-sm font-semibold whitespace-nowrap text-gray-600 hover:text-blue-600 rounded-xl smooth-transition smart-btn" data-tab="transactions">
+                    Transactions
+                </button>
+                <button class="tab-btn px-6 py-3 text-sm font-semibold whitespace-nowrap text-gray-600 hover:text-blue-600 rounded-xl smooth-transition smart-btn" data-tab="financial-statements">
+                    Financial Statements
+                </button>
+                <button class="tab-btn px-6 py-3 text-sm font-semibold whitespace-nowrap text-gray-600 hover:text-blue-600 rounded-xl smooth-transition smart-btn" data-tab="accounts">
+                    Accounts
+                </button>
+                <button class="tab-btn px-6 py-3 text-sm font-semibold whitespace-nowrap text-gray-600 hover:text-blue-600 rounded-xl smooth-transition smart-btn" data-tab="reports">
+                    Reports
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content slide-in">
+            <!-- Financial Overview Cards -->
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition border border-green-500/20">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Total Assets</p>
+                        <p class="text-2xl font-bold text-green-600" id="dash-assets">₹0.00</p>
+                        <p class="text-xs text-gray-500 mt-1">Cash + Bank + Receivables</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition border border-blue-500/20">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Total Income</p>
+                        <p class="text-2xl font-bold text-blue-600" id="dash-income">₹0.00</p>
+                        <p class="text-xs text-gray-500 mt-1">Revenue from all sources</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition border border-red-500/20">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Total Expenses</p>
+                        <p class="text-2xl font-bold text-red-600" id="dash-expenses">₹0.00</p>
+                        <p class="text-xs text-gray-500 mt-1">All business expenses</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition border border-purple-500/20">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Net Profit</p>
+                        <p class="text-2xl font-bold" id="dash-profit">₹0.00</p>
+                        <p class="text-xs text-gray-500 mt-1">Income - Expenses</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Balance Summary -->
+            <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Current Balance</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Cash in Hand</span>
+                            <span class="font-bold text-green-600" id="dash-cash">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Bank Balance</span>
+                            <span class="font-bold text-blue-600" id="dash-bank">₹0.00</span>
+                        </div>
+                        <div class="border-t pt-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-gray-800">Total Balance</span>
+                                <span class="font-bold text-xl" id="dash-total-balance">₹0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Transaction Summary</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Total Transactions</span>
+                            <span class="font-bold text-indigo-600" id="dash-transactions">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">This Month</span>
+                            <span class="font-bold text-purple-600" id="dash-month-transactions">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Today</span>
+                            <span class="font-bold text-cyan-600" id="dash-today-transactions">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Quick Stats</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Profit Margin</span>
+                            <span class="font-bold" id="dash-profit-margin">0%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Expense Ratio</span>
+                            <span class="font-bold text-orange-600" id="dash-expense-ratio">0%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Growth Rate</span>
+                            <span class="font-bold text-green-600" id="dash-growth-rate">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="glass-card rounded-2xl p-6 hover-lift smooth-transition">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Recent Transactions</h3>
+                    <button onclick="switchTab('transactions')" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                        View All →
+                    </button>
+                </div>
+                <div class="space-y-3" id="recentTransactions">
+                    <p class="text-gray-500 text-center py-8">No recent transactions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Transactions Tab -->
+        <div id="transactions-tab" class="tab-content hidden">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Enhanced Transaction Form -->
+                <div class="lg:col-span-1">
+                    <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800">Add Transaction</h2>
+                        <form id="transactionForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-3">Date</label>
+                                <input type="date" id="transactionDate" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-3">Description</label>
+                                <input type="text" id="transactionDescription" placeholder="Enter transaction description" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-3">Account</label>
+                                <select id="transactionAccount" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none" required onchange="toggleBankField()">
+                                    <option value="">Select Account</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Bank">Bank</option>
+                                    <option value="Accounts Receivable">Accounts Receivable</option>
+                                    <option value="Inventory">Inventory</option>
+                                    <option value="Equipment">Equipment</option>
+                                    <option value="Accounts Payable">Accounts Payable</option>
+                                    <option value="Revenue">Revenue</option>
+                                    <option value="Expenses">Expenses</option>
+                                    <option value="Cost of Goods Sold">Cost of Goods Sold</option>
+                                </select>
+                            </div>
+                            <div id="bankAccountField" class="hidden">
+                                <label class="block text-sm font-semibold text-gray-700 mb-3">Bank Account Name</label>
+                                <input type="text" id="bankAccountName" placeholder="Enter bank account name" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-3">Debit</label>
+                                    <input type="number" id="transactionDebit" step="0.01" placeholder="0.00" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-3">Credit</label>
+                                    <input type="number" id="transactionCredit" step="0.01" placeholder="0.00" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-4 px-6 rounded-xl font-semibold hover:opacity-90 smooth-transition smart-btn shadow-lg">
+                                <span class="flex items-center justify-center" id="submitButtonText">
+                                    Add Transaction
+                                </span>
+                            </button>
+                            <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="w-full bg-gray-500 text-white py-4 px-6 rounded-xl font-semibold hover:opacity-90 smooth-transition smart-btn shadow-lg hidden">
+                                Cancel Edit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Enhanced Transaction List -->
+                <div class="lg:col-span-2">
+                    <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold text-gray-200">Transaction History</h2>
+                            <div class="flex space-x-3">
+                                <button onclick="exportTransactions()" class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-4 py-2 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn text-sm shadow-lg">
+                                    Export
+                                </button>
+                                <button onclick="clearAllTransactions()" class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn text-sm shadow-lg">
+                                    Clear All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full smart-table">
+                                <thead>
+                                    <tr>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-indigo-600 rounded-tl-xl">Date</th>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-indigo-600">Description</th>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-indigo-600">Account</th>
+                                        <th class="text-right py-4 px-4 text-sm font-semibold text-indigo-600">Debit</th>
+                                        <th class="text-right py-4 px-4 text-sm font-semibold text-indigo-600">Credit</th>
+                                        <th class="text-center py-4 px-4 text-sm font-semibold text-indigo-600 rounded-tr-xl">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionList">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-12 text-gray-500">
+                                            <div class="flex flex-col items-center">
+                                                <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                                                    <span class="text-2xl font-bold text-gray-400">T</span>
+                                                </div>
+                                                <p class="font-medium">No transactions yet</p>
+                                                <p class="text-sm">Add your first transaction to get started</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Statements Tab -->
+        <div id="financial-statements-tab" class="tab-content hidden">
+            <div class="space-y-8">
+                <!-- Balance Sheet -->
+                <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800">Balance Sheet</h2>
+                        <button onclick="printReport('balance-sheet')" class="gradient-bg text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 smooth-transition smart-btn no-print">
+                            Print
+                        </button>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <!-- Assets Section -->
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-bold text-gray-800 border-b-2 border-green-200 pb-3">ASSETS</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Cash</span>
+                                    <span class="font-bold text-lg" id="bs-cash">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Bank</span>
+                                    <span class="font-bold text-lg" id="bs-bank">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Accounts Receivable</span>
+                                    <span class="font-bold text-lg" id="bs-ar">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Inventory</span>
+                                    <span class="font-bold text-lg" id="bs-inventory">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Equipment</span>
+                                    <span class="font-bold text-lg" id="bs-equipment">₹0.00</span>
+                                </div>
+                                <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                                    <div class="flex justify-between font-bold text-xl bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-xl">
+                                        <span>Total Assets</span>
+                                        <span id="bs-total-assets" class="text-green-600">₹0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Liabilities & Equity Section -->
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-bold text-gray-800 border-b-2 border-red-200 pb-3">LIABILITIES & EQUITY</h3>
+                            <div class="space-y-4">
+                                <h4 class="font-semibold text-gray-800 mt-6 text-lg">Liabilities</h4>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Accounts Payable</span>
+                                    <span class="font-bold text-lg" id="bs-ap">₹0.00</span>
+                                </div>
+                                <h4 class="font-semibold text-gray-800 mt-6 text-lg">Equity</h4>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Retained Earnings</span>
+                                    <span class="font-bold text-lg" id="bs-retained">₹0.00</span>
+                                </div>
+                                <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                                    <div class="flex justify-between font-bold text-xl bg-gradient-to-r from-red-50 to-pink-50 p-4 rounded-xl">
+                                        <span>Total Liabilities & Equity</span>
+                                        <span id="bs-total-liab-equity" class="text-red-600">₹0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trading Account -->
+                <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800">Trading Account</h2>
+                        <button onclick="printReport('trading')" class="gradient-bg text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 smooth-transition smart-btn no-print">
+                            Print
+                        </button>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <!-- Debit Side -->
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-bold text-gray-800 border-b-2 border-red-200 pb-3">DEBIT</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-red-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Opening Inventory</span>
+                                    <span class="font-bold text-lg" id="ta-opening-inventory">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-red-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Purchases</span>
+                                    <span class="font-bold text-lg" id="ta-purchases">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-red-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Direct Expenses</span>
+                                    <span class="font-bold text-lg" id="ta-direct-expenses">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg bg-green-50 border border-green-200">
+                                    <span class="font-bold text-green-700">Gross Profit c/d</span>
+                                    <span class="font-bold text-lg text-green-600" id="ta-gross-profit">₹0.00</span>
+                                </div>
+                                <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                                    <div class="flex justify-between font-bold text-xl bg-gradient-to-r from-red-50 to-pink-50 p-4 rounded-xl">
+                                        <span>Total</span>
+                                        <span id="ta-total-debit">₹0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credit Side -->
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-bold text-gray-800 border-b-2 border-green-200 pb-3">CREDIT</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-green-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Sales</span>
+                                    <span class="font-bold text-lg" id="ta-sales">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg hover:bg-green-50 smooth-transition">
+                                    <span class="text-gray-700 font-medium">Closing Inventory</span>
+                                    <span class="font-bold text-lg" id="ta-closing-inventory">₹0.00</span>
+                                </div>
+                                <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                                    <div class="flex justify-between font-bold text-xl bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-xl">
+                                        <span>Total</span>
+                                        <span id="ta-total-credit">₹0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P&L Statement -->
+                <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800">Profit & Loss Statement</h2>
+                        <button onclick="printReport('pnl')" class="gradient-bg text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 smooth-transition smart-btn no-print">
+                            Print
+                        </button>
+                    </div>
+                    <div class="space-y-8">
+                        <!-- Revenue Section -->
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-green-200 pb-3">REVENUE</h3>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700 font-semibold text-lg">Total Revenue</span>
+                                <span class="font-bold text-2xl text-green-600" id="pnl-revenue">₹0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Cost of Goods Sold -->
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-red-200 pb-3">COST OF GOODS SOLD</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700 font-semibold">Cost of Goods Sold</span>
+                                    <span class="font-bold text-lg" id="pnl-cogs">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center border-t-2 border-blue-200 pt-3">
+                                    <span class="font-bold text-blue-700 text-lg">Gross Profit</span>
+                                    <span class="font-bold text-xl text-blue-600" id="pnl-gross-profit">₹0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Operating Expenses -->
+                        <div class="bg-gradient-to-r from-orange-50 to-yellow-50 p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-orange-200 pb-3">OPERATING EXPENSES</h3>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700 font-semibold text-lg">Total Expenses</span>
+                                <span class="font-bold text-xl text-orange-600" id="pnl-expenses">₹0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Net Income -->
+                        <div class="bg-gradient-to-r from-purple-100 to-blue-100 p-8 rounded-2xl border-2 border-purple-200">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-2xl text-gray-800">Net Income</span>
+                                <span id="pnl-net-income" class="font-bold text-3xl text-green-600">₹0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accounts Management Tab -->
+        <div id="accounts-tab" class="tab-content hidden">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Add New Account -->
+                <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Add New Account</h2>
+                    <form id="accountForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Account Name</label>
+                            <input type="text" id="accountName" placeholder="Enter account name" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Account Type</label>
+                            <select id="accountType" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none" required>
+                                <option value="">Select Account Type</option>
+                                <option value="Asset">Asset</option>
+                                <option value="Liability">Liability</option>
+                                <option value="Equity">Equity</option>
+                                <option value="Revenue">Revenue</option>
+                                <option value="Expense">Expense</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Description</label>
+                            <textarea id="accountDescription" placeholder="Enter account description" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none h-24 resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Opening Balance</label>
+                            <input type="number" id="openingBalance" step="0.01" placeholder="0.00" class="w-full px-4 py-3 smart-input rounded-xl focus:outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-4 px-6 rounded-xl font-semibold hover:opacity-90 smooth-transition smart-btn shadow-lg">
+                            Add Account
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Accounts List -->
+                <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <span class="w-8 h-8 bg-gradient-to-br from-green-500 to-green-700 rounded-lg flex items-center justify-center mr-3 shadow-lg">
+                                <span class="text-white text-sm">🏦</span>
+                            </span>
+                            Chart of Accounts
+                        </h2>
+                        <button onclick="resetAccounts()" class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn text-sm shadow-lg">
+                            Reset to Default
+                        </button>
+                    </div>
+                    <div class="space-y-4" id="accountsList">
+                        <!-- Default accounts will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports-tab" class="tab-content hidden">
+            <div class="space-y-8">
+                <!-- Export Options -->
+                <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-700 rounded-lg flex items-center justify-center mr-3 shadow-lg">
+                            <span class="text-white text-sm">📋</span>
+                        </span>
+                        Export Reports
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-gray-700">📊 Financial Statements</h3>
+                            <div class="space-y-3">
+                                <button onclick="exportToPDF('balance-sheet')" class="w-full bg-gradient-to-r from-red-500 to-red-600 text-white py-3 px-4 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn shadow-lg flex items-center justify-center">
+                                    <span class="mr-2">📄</span>Balance Sheet (PDF)
+                                </button>
+                                <button onclick="exportToPDF('trading-account')" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 px-4 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn shadow-lg flex items-center justify-center">
+                                    <span class="mr-2">📄</span>Trading Account (PDF)
+                                </button>
+                                <button onclick="exportToPDF('pnl-statement')" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-3 px-4 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn shadow-lg flex items-center justify-center">
+                                    <span class="mr-2">📄</span>P&L Statement (PDF)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-gray-700">📈 Data Exports</h3>
+                            <div class="space-y-3">
+                                <button onclick="exportToCSV('transactions')" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-4 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn shadow-lg flex items-center justify-center">
+                                    <span class="mr-2">📊</span>Transactions (CSV)
+                                </button>
+                                <button onclick="exportToCSV('accounts')" class="w-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-white py-3 px-4 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn shadow-lg flex items-center justify-center">
+                                    <span class="mr-2">📊</span>Accounts (CSV)
+                                </button>
+                                <button onclick="exportToJSON()" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white py-3 px-4 rounded-xl font-medium hover:opacity-90 smooth-transition smart-btn shadow-lg flex items-center justify-center">
+                                    <span class="mr-2">💾</span>Complete Backup (JSON)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Summary -->
+                <div class="glass-card rounded-2xl p-8 hover-lift smooth-transition">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="mr-2">📈</span>Report Summary
+                    </h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-2">📊 Total Reports Available</h4>
+                            <p class="text-2xl font-bold text-blue-600">6</p>
+                            <p class="text-sm text-gray-600">Balance Sheet, Trading Account, P&L, etc.</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-2">💾 Export Formats</h4>
+                            <p class="text-2xl font-bold text-green-600">3</p>
+                            <p class="text-sm text-gray-600">PDF, CSV, JSON formats supported</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-2">🕒 Last Export</h4>
+                            <p class="text-2xl font-bold text-purple-600" id="lastExportTime">Never</p>
+                            <p class="text-sm text-gray-600">Most recent data export</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Enhanced Database Management with IndexedDB
+        class BookKeeperDB {
+            constructor() {
+                this.dbName = 'BookKeeperPro';
+                this.version = 1;
+                this.db = null;
+                this.init();
+            }
+
+            async init() {
+                try {
+                    this.db = await this.openDB();
+                    this.updateDBStatus('connected');
+                    console.log('Database initialized successfully');
+                    await this.loadAccountsFromDatabase();
+                } catch (error) {
+                    console.error('Database initialization failed:', error);
+                    this.updateDBStatus('error');
+                }
+            }
+
+            openDB() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open(this.dbName, this.version);
+                    
+                    request.onerror = () => reject(request.error);
+                    request.onsuccess = () => resolve(request.result);
+                    
+                    request.onupgradeneeded = (event) => {
+                        const db = event.target.result;
+                        
+                        // Create transactions store
+                        if (!db.objectStoreNames.contains('transactions')) {
+                            const transactionStore = db.createObjectStore('transactions', { keyPath: 'id' });
+                            transactionStore.createIndex('date', 'date', { unique: false });
+                            transactionStore.createIndex('account', 'account', { unique: false });
+                        }
+                        
+                        // Create accounts store
+                        if (!db.objectStoreNames.contains('accounts')) {
+                            const accountStore = db.createObjectStore('accounts', { keyPath: 'id' });
+                            accountStore.createIndex('name', 'name', { unique: true });
+                            accountStore.createIndex('type', 'type', { unique: false });
+                        }
+                        
+                        // Create settings store
+                        if (!db.objectStoreNames.contains('settings')) {
+                            db.createObjectStore('settings', { keyPath: 'key' });
+                        }
+                        
+                        // Create backups store
+                        if (!db.objectStoreNames.contains('backups')) {
+                            db.createObjectStore('backups', { keyPath: 'id' });
+                        }
+                    };
+                });
+            }
+
+            async addTransaction(transaction) {
+                const tx = this.db.transaction(['transactions'], 'readwrite');
+                const store = tx.objectStore('transactions');
+                await store.add(transaction);
+                await tx.complete;
+                this.updateLastSync();
+            }
+
+            async getAllTransactions() {
+                const tx = this.db.transaction(['transactions'], 'readonly');
+                const store = tx.objectStore('transactions');
+                return await store.getAll();
+            }
+
+            async updateTransaction(transaction) {
+                const tx = this.db.transaction(['transactions'], 'readwrite');
+                const store = tx.objectStore('transactions');
+                await store.put(transaction);
+                await tx.complete;
+                this.updateLastSync();
+            }
+
+            async deleteTransaction(id) {
+                if (!this.db) {
+                    throw new Error('Database not initialized');
+                }
+                
+                return new Promise((resolve, reject) => {
+                    try {
+                        console.log('Starting database deletion for ID:', id);
+                        const tx = this.db.transaction(['transactions'], 'readwrite');
+                        const store = tx.objectStore('transactions');
+                        
+                        // First check if the transaction exists
+                        const getRequest = store.get(id);
+                        
+                        getRequest.onsuccess = () => {
+                            const transaction = getRequest.result;
+                            if (!transaction) {
+                                console.log('Transaction not found in database:', id);
+                                resolve(); // Not an error if it doesn't exist
+                                return;
+                            }
+                            
+                            console.log('Found transaction in database, proceeding with deletion:', transaction);
+                            
+                            // Now delete it
+                            const deleteRequest = store.delete(id);
+                            
+                            deleteRequest.onsuccess = () => {
+                                console.log('Database delete successful for ID:', id);
+                                this.updateLastSync();
+                                resolve();
+                            };
+                            
+                            deleteRequest.onerror = () => {
+                                console.error('Database delete request failed for ID:', id, deleteRequest.error);
+                                reject(deleteRequest.error);
+                            };
+                        };
+                        
+                        getRequest.onerror = () => {
+                            console.error('Database get request failed for ID:', id, getRequest.error);
+                            reject(getRequest.error);
+                        };
+                        
+                        tx.oncomplete = () => {
+                            console.log('Transaction delete transaction completed successfully');
+                        };
+                        
+                        tx.onerror = () => {
+                            console.error('Transaction delete transaction failed:', tx.error);
+                            reject(tx.error);
+                        };
+                        
+                        tx.onabort = () => {
+                            console.error('Transaction delete transaction aborted');
+                            reject(new Error('Transaction aborted'));
+                        };
+                        
+                    } catch (error) {
+                        console.error('Error setting up database deletion:', error);
+                        reject(error);
+                    }
+                });
+            }
+
+            async clearAllTransactions() {
+                const tx = this.db.transaction(['transactions'], 'readwrite');
+                const store = tx.objectStore('transactions');
+                await store.clear();
+                await tx.complete;
+                this.updateLastSync();
+            }
+
+            async createBackup() {
+                const transactions = await this.getAllTransactions();
+                const backup = {
+                    id: Date.now(),
+                    date: new Date().toISOString(),
+                    data: transactions
+                };
+                
+                const tx = this.db.transaction(['backups'], 'readwrite');
+                const store = tx.objectStore('backups');
+                await store.add(backup);
+                await tx.complete;
+                
+                return backup;
+            }
+
+            updateDBStatus(status) {
+                const statusEl = document.getElementById('dbStatus');
+                if (status === 'connected') {
+                    statusEl.className = 'db-status db-connected';
+                    statusEl.innerHTML = '<span class="status-indicator status-positive"></span>Database Connected';
+                } else {
+                    statusEl.className = 'db-status db-error';
+                    statusEl.innerHTML = '<span class="status-indicator status-negative"></span>Database Error';
+                }
+            }
+
+            async saveAccounts(accountsArray) {
+                const tx = this.db.transaction(['accounts'], 'readwrite');
+                const store = tx.objectStore('accounts');
+                
+                // Clear existing accounts
+                await store.clear();
+                
+                // Add all accounts
+                for (const account of accountsArray) {
+                    await store.add(account);
+                }
+                
+                await tx.complete;
+                this.updateLastSync();
+            }
+
+            async getAllAccounts() {
+                const tx = this.db.transaction(['accounts'], 'readonly');
+                const store = tx.objectStore('accounts');
+                return await store.getAll();
+            }
+
+            async loadAccountsFromDatabase() {
+                try {
+                    const savedAccounts = await this.getAllAccounts();
+                    if (savedAccounts && savedAccounts.length > 0) {
+                        accounts = savedAccounts;
+                        console.log('Accounts loaded from database:', accounts.length);
+                    } else {
+                        // Save default accounts to database
+                        await this.saveAccounts(accounts);
+                        console.log('Default accounts saved to database');
+                    }
+                } catch (error) {
+                    console.error('Error loading accounts from database:', error);
+                }
+            }
+
+            updateLastSync() {
+                const now = new Date().toLocaleString();
+                document.getElementById('lastSync').textContent = `Last synced: ${now}`;
+            }
+        }
+
+        // Initialize database
+        const db = new BookKeeperDB();
+        let transactions = [];
+        let editingTransactionId = null;
+        
+        // Helper function to save accounts to database
+        async function saveAccountsToDatabase() {
+            try {
+                if (db && db.db) {
+                    await db.saveAccounts(accounts);
+                    console.log('Accounts saved to database successfully');
+                }
+            } catch (error) {
+                console.error('Error saving accounts to database:', error);
+            }
+        }
+        let accounts = [
+            { id: 1, name: 'Cash', type: 'Asset', description: 'Cash in hand', balance: 0 },
+            { id: 2, name: 'Bank', type: 'Asset', description: 'Bank account balance', balance: 0 },
+            { id: 3, name: 'Accounts Receivable', type: 'Asset', description: 'Money owed by customers', balance: 0 },
+            { id: 4, name: 'Inventory', type: 'Asset', description: 'Stock of goods', balance: 0 },
+            { id: 5, name: 'Equipment', type: 'Asset', description: 'Business equipment', balance: 0 },
+            { id: 6, name: 'Accounts Payable', type: 'Liability', description: 'Money owed to suppliers', balance: 0 },
+            { id: 7, name: 'Revenue', type: 'Revenue', description: 'Income from sales', balance: 0 },
+            { id: 8, name: 'Expenses', type: 'Expense', description: 'Business expenses', balance: 0 },
+            { id: 9, name: 'Cost of Goods Sold', type: 'Expense', description: 'Direct cost of products sold', balance: 0 }
+        ];
+
+        // Toggle bank account field visibility
+        function toggleBankField() {
+            const accountSelect = document.getElementById('transactionAccount');
+            const bankField = document.getElementById('bankAccountField');
+            
+            if (accountSelect.value === 'Bank') {
+                bankField.classList.remove('hidden');
+            } else {
+                bankField.classList.add('hidden');
+                document.getElementById('bankAccountName').value = '';
+            }
+        }
+
+        // Update account dropdown with current accounts
+        function updateAccountDropdown() {
+            const accountSelect = document.getElementById('transactionAccount');
+            const currentValue = accountSelect.value;
+            
+            // Clear existing options except the first one
+            accountSelect.innerHTML = '<option value="">Select Account</option>';
+            
+            // Add all accounts to dropdown
+            accounts.forEach(account => {
+                const option = document.createElement('option');
+                option.value = account.name;
+                option.textContent = account.name;
+                accountSelect.appendChild(option);
+            });
+            
+            // Restore previous selection if it still exists
+            if (currentValue && accounts.find(acc => acc.name === currentValue)) {
+                accountSelect.value = currentValue;
+            }
+        }
+
+        // Enhanced App Initialization
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Set today's date as default
+            document.getElementById('transactionDate').value = new Date().toISOString().split('T')[0];
+            
+            // Wait for database to initialize
+            setTimeout(async () => {
+                await loadTransactions();
+                updateAccountDropdown();
+                updateAllReports();
+                updateDashboard();
+                displayAccounts();
+            }, 500);
+            
+            // Enhanced tab switching with animations
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.dataset.tab;
+                    switchTab(tabName);
+                });
+            });
+            
+            // Form submission with loading state
+            document.getElementById('transactionForm').addEventListener('submit', addTransaction);
+            document.getElementById('accountForm').addEventListener('submit', addAccount);
+        });
+
+        // Enhanced tab switching with smooth animations
+        function switchTab(tabName) {
+            showLoading();
+            
+            setTimeout(() => {
+                // Update tab buttons with smooth transitions
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('tab-active', 'text-white');
+                    btn.classList.add('text-gray-600');
+                });
+                
+                const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+                activeBtn.classList.add('tab-active', 'text-white');
+                activeBtn.classList.remove('text-gray-600');
+                
+                // Show/hide content with animations
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                const targetTab = document.getElementById(`${tabName}-tab`);
+                targetTab.classList.remove('hidden');
+                targetTab.classList.add('slide-in');
+                
+                // Update reports when switching to report tabs
+                if (tabName !== 'transactions' && tabName !== 'dashboard') {
+                    updateAllReports();
+                } else if (tabName === 'dashboard') {
+                    updateDashboard();
+                } else if (tabName === 'accounts') {
+                    displayAccounts();
+                }
+                
+                hideLoading();
+            }, 200);
+        }
+
+        // Enhanced loading states
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.add('hidden');
+        }
+
+        // Enhanced transaction management
+        async function addTransaction(e) {
+            e.preventDefault();
+            showLoading();
+            
+            const date = document.getElementById('transactionDate').value;
+            const description = document.getElementById('transactionDescription').value;
+            const account = document.getElementById('transactionAccount').value;
+            const bankAccountName = document.getElementById('bankAccountName').value;
+            const debit = parseFloat(document.getElementById('transactionDebit').value) || 0;
+            const credit = parseFloat(document.getElementById('transactionCredit').value) || 0;
+            
+            // Enhanced validation
+            if (!date || !description || !account) {
+                hideLoading();
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (account === 'Bank' && !bankAccountName) {
+                hideLoading();
+                showNotification('Please enter bank account name', 'error');
+                return;
+            }
+            
+            if (debit === 0 && credit === 0) {
+                hideLoading();
+                showNotification('Please enter either a debit or credit amount', 'error');
+                return;
+            }
+            
+            if (debit > 0 && credit > 0) {
+                hideLoading();
+                showNotification('Please enter either debit OR credit, not both', 'error');
+                return;
+            }
+            
+            try {
+                if (editingTransactionId) {
+                    // Update existing transaction
+                    const transactionIndex = transactions.findIndex(t => t.id === editingTransactionId);
+                    if (transactionIndex !== -1) {
+                        const updatedTransaction = {
+                            id: editingTransactionId,
+                            date,
+                            description,
+                            account,
+                            bankAccountName: account === 'Bank' ? bankAccountName : null,
+                            debit,
+                            credit,
+                            timestamp: transactions[transactionIndex].timestamp,
+                            lastModified: new Date().toISOString()
+                        };
+                        
+                        transactions[transactionIndex] = updatedTransaction;
+                        
+                        // Update in database
+                        if (db && db.db) {
+                            await db.updateTransaction(updatedTransaction);
+                        }
+                        
+                        showNotification('Transaction updated successfully!', 'success');
+                        cancelEdit();
+                    }
+                } else {
+                    // Add new transaction
+                    const transaction = {
+                        id: Date.now(),
+                        date,
+                        description,
+                        account,
+                        bankAccountName: account === 'Bank' ? bankAccountName : null,
+                        debit,
+                        credit,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    // Add to transactions array immediately for better UX
+                    transactions.push(transaction);
+                    
+                    // Try to save to database
+                    if (db && db.db) {
+                        await db.addTransaction(transaction);
+                    } else {
+                        console.log('Database not ready, storing in memory only');
+                    }
+                    
+                    showNotification('Transaction added successfully!', 'success');
+                    
+                    // Reset form with animation
+                    document.getElementById('transactionForm').reset();
+                    document.getElementById('transactionDate').value = new Date().toISOString().split('T')[0];
+                    document.getElementById('bankAccountField').classList.add('hidden');
+                }
+                
+                displayTransactions();
+                updateAllReports();
+                updateDashboard();
+                
+                hideLoading();
+            } catch (error) {
+                console.error('Error processing transaction:', error);
+                showNotification('Transaction processed (database error)', 'success');
+                hideLoading();
+            }
+        }
+
+        // Enhanced notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-6 z-50 p-4 rounded-xl shadow-lg smooth-transition ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+            } text-white font-medium`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Load transactions from database
+        async function loadTransactions() {
+            try {
+                transactions = await db.getAllTransactions();
+                displayTransactions();
+            } catch (error) {
+                console.error('Error loading transactions:', error);
+                transactions = [];
+            }
+        }
+
+        // Enhanced transaction display
+        function displayTransactions() {
+            const tbody = document.getElementById('transactionList');
+            
+            if (transactions.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-12 text-gray-500">
+                            <div class="flex flex-col items-center">
+                                <span class="text-4xl mb-4">📝</span>
+                                <p class="font-medium">No transactions yet</p>
+                                <p class="text-sm">Add your first transaction to get started</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort transactions by date (newest first)
+            const sortedTransactions = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            tbody.innerHTML = sortedTransactions.map(transaction => `
+                <tr class="border-b border-gray-100 hover:bg-blue-50 smooth-transition">
+                    <td class="py-4 px-4 text-sm font-medium">${new Date(transaction.date).toLocaleDateString()}</td>
+                    <td class="py-4 px-4 text-sm">${transaction.description}</td>
+                    <td class="py-4 px-4 text-sm">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            ${transaction.account}${transaction.bankAccountName ? ` (${transaction.bankAccountName})` : ''}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 text-sm text-right font-semibold ${transaction.debit > 0 ? 'text-red-600' : 'text-gray-400'}">
+                        ${transaction.debit > 0 ? '₹' + transaction.debit.toFixed(2) : '-'}
+                    </td>
+                    <td class="py-4 px-4 text-sm text-right font-semibold ${transaction.credit > 0 ? 'text-green-600' : 'text-gray-400'}">
+                        ${transaction.credit > 0 ? '₹' + transaction.credit.toFixed(2) : '-'}
+                    </td>
+                    <td class="py-4 px-4 text-center">
+                        <div class="flex space-x-2 justify-center">
+                            <button onclick="editTransaction(${transaction.id})" class="text-blue-600 hover:text-blue-800 text-sm font-medium hover:bg-blue-50 px-3 py-1 rounded-lg smooth-transition">
+                                Edit
+                            </button>
+                            <button onclick="deleteTransaction(${transaction.id})" class="text-red-600 hover:text-red-800 text-sm font-medium hover:bg-red-50 px-3 py-1 rounded-lg smooth-transition">
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Edit transaction function
+        function editTransaction(id) {
+            const transaction = transactions.find(t => t.id === id);
+            if (!transaction) {
+                showNotification('Transaction not found', 'error');
+                return;
+            }
+            
+            // Populate form with transaction data
+            document.getElementById('transactionDate').value = transaction.date;
+            document.getElementById('transactionDescription').value = transaction.description;
+            document.getElementById('transactionAccount').value = transaction.account;
+            document.getElementById('transactionDebit').value = transaction.debit || '';
+            document.getElementById('transactionCredit').value = transaction.credit || '';
+            
+            // Handle bank account field
+            if (transaction.account === 'Bank' && transaction.bankAccountName) {
+                document.getElementById('bankAccountField').classList.remove('hidden');
+                document.getElementById('bankAccountName').value = transaction.bankAccountName;
+            } else {
+                document.getElementById('bankAccountField').classList.add('hidden');
+                document.getElementById('bankAccountName').value = '';
+            }
+            
+            // Update UI for edit mode
+            editingTransactionId = id;
+            document.getElementById('submitButtonText').textContent = 'Update Transaction';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            
+            // Scroll to form
+            document.getElementById('transactionForm').scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification('Transaction loaded for editing', 'info');
+        }
+        
+        // Cancel edit function
+        function cancelEdit() {
+            editingTransactionId = null;
+            document.getElementById('submitButtonText').textContent = 'Add Transaction';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            
+            // Reset form
+            document.getElementById('transactionForm').reset();
+            document.getElementById('transactionDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('bankAccountField').classList.add('hidden');
+            
+            showNotification('Edit cancelled', 'info');
+        }
+
+        // Enhanced delete transaction
+        async function deleteTransaction(id) {
+            if (confirm('Are you sure you want to delete this transaction?')) {
+                showLoading();
+                try {
+                    console.log('Attempting to delete transaction with ID:', id);
+                    
+                    // Find the transaction first to verify it exists
+                    const transactionToDelete = transactions.find(t => t.id === id);
+                    if (!transactionToDelete) {
+                        console.error('Transaction not found in local array:', id);
+                        showNotification('Transaction not found', 'error');
+                        hideLoading();
+                        return;
+                    }
+                    
+                    console.log('Found transaction to delete:', transactionToDelete);
+                    
+                    // Remove from database first
+                    if (db && db.db) {
+                        try {
+                            await db.deleteTransaction(id);
+                            console.log('Successfully deleted from database:', id);
+                        } catch (dbError) {
+                            console.error('Database deletion failed:', dbError);
+                            // Continue with local deletion even if database fails
+                        }
+                    } else {
+                        console.log('Database not available, deleting from local array only');
+                    }
+                    
+                    // Remove from local array
+                    const originalLength = transactions.length;
+                    transactions = transactions.filter(t => t.id !== id);
+                    console.log(`Removed from local array. Length changed from ${originalLength} to ${transactions.length}`);
+                    
+                    // Update displays immediately
+                    displayTransactions();
+                    updateAllReports();
+                    updateDashboard();
+                    
+                    // Verify deletion
+                    const transactionExists = transactions.find(t => t.id === id);
+                    if (!transactionExists) {
+                        console.log('Transaction successfully deleted from all locations');
+                        showNotification('Transaction deleted successfully', 'success');
+                    } else {
+                        console.error('Transaction still exists after deletion attempt');
+                        showNotification('Error: Transaction not properly deleted', 'error');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error in deleteTransaction function:', error);
+                    showNotification('Error deleting transaction', 'error');
+                }
+                hideLoading();
+            }
+        }
+
+        // Enhanced clear all transactions
+        async function clearAllTransactions() {
+            if (confirm('Are you sure you want to clear all transactions? This cannot be undone.')) {
+                showLoading();
+                try {
+                    // Create backup before clearing
+                    await db.createBackup();
+                    await db.clearAllTransactions();
+                    await loadTransactions();
+                    updateAllReports();
+                    updateDashboard();
+                    showNotification('All transactions cleared. Backup created.', 'success');
+                } catch (error) {
+                    console.error('Error clearing transactions:', error);
+                    showNotification('Error clearing transactions', 'error');
+                }
+                hideLoading();
+            }
+        }
+
+        // Enhanced export functionality
+        async function exportTransactions() {
+            showLoading();
+            try {
+                const data = {
+                    exportDate: new Date().toISOString(),
+                    transactions: transactions,
+                    summary: {
+                        totalTransactions: transactions.length,
+                        totalRevenue: getAccountBalance('Revenue'),
+                        totalExpenses: getAccountBalance('Expenses'),
+                        netIncome: getAccountBalance('Revenue') - getAccountBalance('Expenses')
+                    }
+                };
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                
+                // Create download link
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `bookkeeper-export-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('Data exported successfully!', 'success');
+            } catch (error) {
+                console.error('Export error:', error);
+                showNotification('Error exporting data', 'error');
+            }
+            hideLoading();
+        }
+
+        // Enhanced dashboard updates
+        function updateDashboard() {
+            // Calculate financial metrics
+            const cash = getAccountBalance('Cash');
+            const bank = getAccountBalance('Bank');
+            const ar = getAccountBalance('Accounts Receivable');
+            const totalAssets = cash + bank + ar + getAccountBalance('Inventory') + getAccountBalance('Equipment');
+            
+            const revenue = Math.abs(getAccountBalance('Revenue'));
+            const expenses = getAccountBalance('Expenses');
+            const profit = revenue - expenses;
+            const totalBalance = cash + bank;
+            
+            // Update main cards
+            document.getElementById('dash-assets').textContent = '₹' + totalAssets.toFixed(2);
+            document.getElementById('dash-income').textContent = '₹' + revenue.toFixed(2);
+            document.getElementById('dash-expenses').textContent = '₹' + expenses.toFixed(2);
+            document.getElementById('dash-profit').textContent = '₹' + profit.toFixed(2);
+            document.getElementById('dash-profit').className = profit >= 0 ? 'text-2xl font-bold text-green-600' : 'text-2xl font-bold text-red-600';
+            
+            // Update balance summary
+            document.getElementById('dash-cash').textContent = '₹' + cash.toFixed(2);
+            document.getElementById('dash-bank').textContent = '₹' + bank.toFixed(2);
+            document.getElementById('dash-total-balance').textContent = '₹' + totalBalance.toFixed(2);
+            document.getElementById('dash-total-balance').className = totalBalance >= 0 ? 'font-bold text-xl text-green-600' : 'font-bold text-xl text-red-600';
+            
+            // Update transaction summary
+            const today = new Date().toISOString().split('T')[0];
+            const thisMonth = new Date().toISOString().slice(0, 7);
+            const todayTransactions = transactions.filter(t => t.date === today).length;
+            const monthTransactions = transactions.filter(t => t.date.startsWith(thisMonth)).length;
+            
+            document.getElementById('dash-transactions').textContent = transactions.length;
+            document.getElementById('dash-month-transactions').textContent = monthTransactions;
+            document.getElementById('dash-today-transactions').textContent = todayTransactions;
+            
+            // Update quick stats
+            const profitMargin = revenue > 0 ? ((profit / revenue) * 100).toFixed(1) : '0';
+            const expenseRatio = revenue > 0 ? ((expenses / revenue) * 100).toFixed(1) : '0';
+            
+            document.getElementById('dash-profit-margin').textContent = profitMargin + '%';
+            document.getElementById('dash-profit-margin').className = parseFloat(profitMargin) >= 0 ? 'font-bold text-green-600' : 'font-bold text-red-600';
+            document.getElementById('dash-expense-ratio').textContent = expenseRatio + '%';
+            document.getElementById('dash-growth-rate').textContent = '0%'; // Placeholder for growth calculation
+            
+            // Update recent transactions
+            updateRecentTransactions();
+        }
+
+        // Update recent transactions display
+        function updateRecentTransactions() {
+            const recentContainer = document.getElementById('recentTransactions');
+            const recentTransactions = [...transactions]
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 5);
+            
+            if (recentTransactions.length === 0) {
+                recentContainer.innerHTML = '<p class="text-gray-500 text-center py-8">No recent transactions</p>';
+                return;
+            }
+            
+            recentContainer.innerHTML = recentTransactions.map(transaction => `
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 smooth-transition">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 ${transaction.debit > 0 ? 'bg-red-100' : 'bg-green-100'} rounded-lg flex items-center justify-center">
+                            <span class="text-sm">${transaction.debit > 0 ? '📤' : '📥'}</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">${transaction.description}</p>
+                            <p class="text-sm text-gray-500">${transaction.account} • ${new Date(transaction.date).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold ${transaction.debit > 0 ? 'text-red-600' : 'text-green-600'}">
+                            ${transaction.debit > 0 ? '-₹' + transaction.debit.toFixed(2) : '+₹' + transaction.credit.toFixed(2)}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Enhanced analytics
+        function updateAnalytics() {
+            updateAccountChart();
+            updateTrendsChart();
+        }
+
+        function updateAccountChart() {
+            const accountTotals = {};
+            transactions.forEach(t => {
+                if (!accountTotals[t.account]) accountTotals[t.account] = 0;
+                accountTotals[t.account] += t.debit + t.credit;
+            });
+            
+            const chartContainer = document.getElementById('accountChart');
+            if (Object.keys(accountTotals).length === 0) {
+                chartContainer.innerHTML = '<p class="text-gray-500 text-center py-8">No data available for analysis</p>';
+                return;
+            }
+            
+            const total = Object.values(accountTotals).reduce((sum, val) => sum + val, 0);
+            chartContainer.innerHTML = Object.entries(accountTotals)
+                .sort(([,a], [,b]) => b - a)
+                .map(([account, amount]) => {
+                    const percentage = ((amount / total) * 100).toFixed(1);
+                    return `
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="font-medium">${account}</span>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-24 bg-gray-200 rounded-full h-2">
+                                    <div class="gradient-bg h-2 rounded-full" style="width: ${percentage}%"></div>
+                                </div>
+                                <span class="text-sm font-semibold">${percentage}%</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+        }
+
+        function updateTrendsChart() {
+            const monthlyData = {};
+            transactions.forEach(t => {
+                const month = new Date(t.date).toISOString().slice(0, 7);
+                if (!monthlyData[month]) monthlyData[month] = { revenue: 0, expenses: 0 };
+                
+                if (t.account === 'Revenue') monthlyData[month].revenue += t.credit;
+                if (t.account === 'Expenses') monthlyData[month].expenses += t.debit;
+            });
+            
+            const trendsContainer = document.getElementById('trendsChart');
+            if (Object.keys(monthlyData).length === 0) {
+                trendsContainer.innerHTML = '<p class="text-gray-500 text-center py-8">Add more transactions to see trends</p>';
+                return;
+            }
+            
+            trendsContainer.innerHTML = Object.entries(monthlyData)
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([month, data]) => `
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <h4 class="font-semibold mb-2">${new Date(month + '-01').toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-green-600">Revenue:</span>
+                                <span class="font-semibold">$${data.revenue.toFixed(2)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-red-600">Expenses:</span>
+                                <span class="font-semibold">$${data.expenses.toFixed(2)}</span>
+                            </div>
+                            <div class="flex justify-between border-t pt-2">
+                                <span class="font-bold">Net:</span>
+                                <span class="font-bold ${data.revenue - data.expenses >= 0 ? 'text-green-600' : 'text-red-600'}">
+                                    $${(data.revenue - data.expenses).toFixed(2)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        // Enhanced account balance calculation
+        function getAccountBalance(accountName) {
+            return transactions
+                .filter(t => t.account === accountName)
+                .reduce((balance, t) => balance + t.debit - t.credit, 0);
+        }
+
+        // Enhanced report updates
+        function updateAllReports() {
+            updateBalanceSheet();
+            updateTradingAccount();
+            updatePnLStatement();
+            updateCurrentBalance();
+        }
+
+        // Enhanced current balance update
+        function updateCurrentBalance() {
+            const cashBalance = getAccountBalance('Cash');
+            const bankBalance = getAccountBalance('Bank');
+            const totalBalance = cashBalance + bankBalance;
+            
+            document.getElementById('currentBalance').textContent = '₹' + totalBalance.toFixed(2);
+            
+            // Update balance indicator
+            const indicator = document.getElementById('balanceIndicator');
+            const status = document.getElementById('balanceStatus');
+            
+            if (totalBalance > 0) {
+                indicator.className = 'status-indicator status-positive';
+                status.textContent = 'Positive';
+            } else if (totalBalance < 0) {
+                indicator.className = 'status-indicator status-negative';
+                status.textContent = 'Negative';
+            } else {
+                indicator.className = 'status-indicator status-neutral';
+                status.textContent = 'Balanced';
+            }
+        }
+
+        // Enhanced Balance Sheet
+        function updateBalanceSheet() {
+            // Assets
+            const cash = getAccountBalance('Cash');
+            const bank = getAccountBalance('Bank');
+            const ar = getAccountBalance('Accounts Receivable');
+            const inventory = getAccountBalance('Inventory');
+            const equipment = getAccountBalance('Equipment');
+            
+            document.getElementById('bs-cash').textContent = '$' + cash.toFixed(2);
+            document.getElementById('bs-bank').textContent = '$' + bank.toFixed(2);
+            document.getElementById('bs-ar').textContent = '$' + ar.toFixed(2);
+            document.getElementById('bs-inventory').textContent = '$' + inventory.toFixed(2);
+            document.getElementById('bs-equipment').textContent = '$' + equipment.toFixed(2);
+            
+            const totalAssets = cash + bank + ar + inventory + equipment;
+            document.getElementById('bs-total-assets').textContent = '$' + totalAssets.toFixed(2);
+            
+            // Liabilities & Equity
+            const ap = Math.abs(getAccountBalance('Accounts Payable'));
+            const revenue = Math.abs(getAccountBalance('Revenue'));
+            const expenses = getAccountBalance('Expenses');
+            const retainedEarnings = revenue - expenses;
+            
+            document.getElementById('bs-ap').textContent = '$' + ap.toFixed(2);
+            document.getElementById('bs-retained').textContent = '$' + retainedEarnings.toFixed(2);
+            
+            const totalLiabEquity = ap + retainedEarnings;
+            document.getElementById('bs-total-liab-equity').textContent = '$' + totalLiabEquity.toFixed(2);
+        }
+
+        // Enhanced Trading Account
+        function updateTradingAccount() {
+            const inventory = getAccountBalance('Inventory');
+            const cogs = getAccountBalance('Cost of Goods Sold');
+            const revenue = Math.abs(getAccountBalance('Revenue'));
+            
+            document.getElementById('ta-opening-inventory').textContent = '$0.00';
+            document.getElementById('ta-purchases').textContent = '$' + cogs.toFixed(2);
+            document.getElementById('ta-direct-expenses').textContent = '$0.00';
+            document.getElementById('ta-sales').textContent = '$' + revenue.toFixed(2);
+            document.getElementById('ta-closing-inventory').textContent = '$' + Math.max(0, inventory).toFixed(2);
+            
+            const grossProfit = revenue - cogs;
+            document.getElementById('ta-gross-profit').textContent = '$' + grossProfit.toFixed(2);
+            
+            const totalDebit = cogs + grossProfit;
+            const totalCredit = revenue + Math.max(0, inventory);
+            
+            document.getElementById('ta-total-debit').textContent = '$' + totalDebit.toFixed(2);
+            document.getElementById('ta-total-credit').textContent = '$' + totalCredit.toFixed(2);
+        }
+
+        // Enhanced P&L Statement
+        function updatePnLStatement() {
+            const revenue = Math.abs(getAccountBalance('Revenue'));
+            const cogs = getAccountBalance('Cost of Goods Sold');
+            const expenses = getAccountBalance('Expenses');
+            
+            document.getElementById('pnl-revenue').textContent = '$' + revenue.toFixed(2);
+            document.getElementById('pnl-cogs').textContent = '$' + cogs.toFixed(2);
+            
+            const grossProfit = revenue - cogs;
+            document.getElementById('pnl-gross-profit').textContent = '$' + grossProfit.toFixed(2);
+            
+            document.getElementById('pnl-expenses').textContent = '$' + expenses.toFixed(2);
+            
+            const netIncome = grossProfit - expenses;
+            document.getElementById('pnl-net-income').textContent = '$' + netIncome.toFixed(2);
+            document.getElementById('pnl-net-income').className = netIncome >= 0 ? 'font-bold text-3xl text-green-600' : 'font-bold text-3xl text-red-600';
+        }
+
+        // Enhanced print functionality
+        function printReport(reportType) {
+            const printWindow = window.open('', '_blank');
+            const reportContent = document.getElementById(`${reportType}-tab`).innerHTML;
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>BookKeeper Pro - ${reportType.charAt(0).toUpperCase() + reportType.slice(1)} Report</title>
+                    <style>
+                        body { 
+                            font-family: 'Inter', Arial, sans-serif; 
+                            margin: 20px; 
+                            line-height: 1.6;
+                            color: #333;
+                        }
+                        .no-print { display: none !important; }
+                        h2, h3 { 
+                            color: #4a5568; 
+                            border-bottom: 2px solid #667eea; 
+                            padding-bottom: 10px; 
+                            margin-bottom: 20px;
+                        }
+                        .grid { display: block; }
+                        .md\\:grid-cols-2 > div { margin-bottom: 30px; }
+                        .space-y-4 > div, .space-y-6 > div { margin-bottom: 12px; }
+                        .flex { display: flex; }
+                        .justify-between { justify-content: space-between; }
+                        .font-bold { font-weight: bold; }
+                        .border-t-2 { border-top: 2px solid #e2e8f0; padding-top: 12px; margin-top: 12px; }
+                        .text-green-600 { color: #059669; }
+                        .text-red-600 { color: #dc2626; }
+                        .text-blue-600 { color: #2563eb; }
+                        .bg-gradient-to-r { background: #f8fafc; padding: 15px; border-radius: 8px; margin: 10px 0; }
+                        .rounded-2xl { border-radius: 16px; }
+                        .p-6, .p-8 { padding: 20px; }
+                        .hover-lift { box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+                    </style>
+                </head>
+                <body>
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h1 style="color: #667eea; margin: 0;">📊 BookKeeper Pro</h1>
+                        <p style="color: #6b7280; margin: 5px 0;">Advanced Accounting Suite</p>
+                    </div>
+                    ${reportContent}
+                    <div style="margin-top: 40px; text-align: center; color: #9ca3af; font-size: 12px; border-top: 1px solid #e5e7eb; padding-top: 20px;">
+                        <p>Generated on ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</p>
+                        <p>BookKeeper Pro - Professional Accounting Software</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+        }
+
+        // Account Management Functions
+        async function addAccount(e) {
+            e.preventDefault();
+            showLoading();
+            
+            const name = document.getElementById('accountName').value;
+            const type = document.getElementById('accountType').value;
+            const description = document.getElementById('accountDescription').value;
+            const balance = parseFloat(document.getElementById('openingBalance').value) || 0;
+            
+            if (!name || !type) {
+                hideLoading();
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Check if account already exists
+            if (accounts.find(acc => acc.name.toLowerCase() === name.toLowerCase())) {
+                hideLoading();
+                showNotification('Account with this name already exists', 'error');
+                return;
+            }
+            
+            const newAccount = {
+                id: Date.now(),
+                name,
+                type,
+                description,
+                balance,
+                createdDate: new Date().toISOString()
+            };
+            
+            accounts.push(newAccount);
+            
+            // Save accounts to database
+            try {
+                if (db && db.db) {
+                    await saveAccountsToDatabase();
+                }
+            } catch (error) {
+                console.error('Error saving accounts:', error);
+            }
+            
+            // If opening balance is provided, create an opening balance transaction
+            if (balance !== 0) {
+                const openingTransaction = {
+                    id: Date.now() + 1,
+                    date: new Date().toISOString().split('T')[0],
+                    description: `Opening Balance - ${name}`,
+                    account: name,
+                    bankAccountName: null,
+                    debit: balance > 0 ? balance : 0,
+                    credit: balance < 0 ? Math.abs(balance) : 0,
+                    timestamp: new Date().toISOString()
+                };
+                
+                transactions.push(openingTransaction);
+                
+                try {
+                    if (db && db.db) {
+                        await db.addTransaction(openingTransaction);
+                    }
+                } catch (error) {
+                    console.error('Error saving opening balance transaction:', error);
+                }
+                
+                displayTransactions();
+                updateAllReports();
+                updateDashboard();
+            }
+            
+            displayAccounts();
+            updateAccountDropdown();
+            
+            // Reset form
+            document.getElementById('accountForm').reset();
+            
+            showNotification('Account added successfully!', 'success');
+            hideLoading();
+        }
+
+        function displayAccounts() {
+            const accountsList = document.getElementById('accountsList');
+            
+            if (accounts.length === 0) {
+                accountsList.innerHTML = '<p class="text-gray-500 text-center py-8">No accounts found</p>';
+                return;
+            }
+            
+            // Group accounts by type
+            const groupedAccounts = accounts.reduce((groups, account) => {
+                const type = account.type;
+                if (!groups[type]) groups[type] = [];
+                groups[type].push(account);
+                return groups;
+            }, {});
+            
+            const typeIcons = {
+                'Asset': '💰',
+                'Liability': '📊',
+                'Equity': '🏛️',
+                'Revenue': '📈',
+                'Expense': '💸'
+            };
+            
+            accountsList.innerHTML = Object.entries(groupedAccounts).map(([type, typeAccounts]) => `
+                <div class="mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-2">${typeIcons[type] || '📋'}</span>${type} Accounts
+                    </h4>
+                    <div class="space-y-2">
+                        ${typeAccounts.map(account => `
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 smooth-transition">
+                                <div class="flex-1">
+                                    <p class="font-medium text-gray-800">${account.name}</p>
+                                    <p class="text-sm text-gray-600">${account.description}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-lg">₹${getAccountBalance(account.name).toFixed(2)}</p>
+                                    ${account.id > 9 ? `<button onclick="deleteAccount(${account.id})" class="text-red-600 hover:text-red-800 text-xs">Delete</button>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteAccount(id) {
+            if (confirm('Are you sure you want to delete this account? This will also remove all related transactions.')) {
+                showLoading();
+                
+                const accountToDelete = accounts.find(acc => acc.id === id);
+                if (!accountToDelete) {
+                    hideLoading();
+                    showNotification('Account not found', 'error');
+                    return;
+                }
+                
+                // Remove account from array
+                accounts = accounts.filter(acc => acc.id !== id);
+                
+                // Remove related transactions
+                const relatedTransactions = transactions.filter(t => t.account === accountToDelete.name);
+                transactions = transactions.filter(t => t.account !== accountToDelete.name);
+                
+                try {
+                    // Save updated accounts to database
+                    await saveAccountsToDatabase();
+                    
+                    // Remove related transactions from database
+                    if (db && db.db) {
+                        for (const transaction of relatedTransactions) {
+                            await db.deleteTransaction(transaction.id);
+                        }
+                    }
+                    
+                    displayAccounts();
+                    updateAccountDropdown();
+                    displayTransactions();
+                    updateAllReports();
+                    updateDashboard();
+                    
+                    showNotification(`Account "${accountToDelete.name}" and ${relatedTransactions.length} related transactions deleted`, 'success');
+                } catch (error) {
+                    console.error('Error deleting account:', error);
+                    showNotification('Error deleting account from database', 'error');
+                }
+                
+                hideLoading();
+            }
+        }
+
+        async function resetAccounts() {
+            if (confirm('This will reset all accounts to default and remove all custom accounts. Are you sure?')) {
+                showLoading();
+                
+                accounts = [
+                    { id: 1, name: 'Cash', type: 'Asset', description: 'Cash in hand', balance: 0 },
+                    { id: 2, name: 'Bank', type: 'Asset', description: 'Bank account balance', balance: 0 },
+                    { id: 3, name: 'Accounts Receivable', type: 'Asset', description: 'Money owed by customers', balance: 0 },
+                    { id: 4, name: 'Inventory', type: 'Asset', description: 'Stock of goods', balance: 0 },
+                    { id: 5, name: 'Equipment', type: 'Asset', description: 'Business equipment', balance: 0 },
+                    { id: 6, name: 'Accounts Payable', type: 'Liability', description: 'Money owed to suppliers', balance: 0 },
+                    { id: 7, name: 'Revenue', type: 'Revenue', description: 'Income from sales', balance: 0 },
+                    { id: 8, name: 'Expenses', type: 'Expense', description: 'Business expenses', balance: 0 },
+                    { id: 9, name: 'Cost of Goods Sold', type: 'Expense', description: 'Direct cost of products sold', balance: 0 }
+                ];
+                
+                try {
+                    // Save default accounts to database
+                    await saveAccountsToDatabase();
+                    
+                    displayAccounts();
+                    updateAccountDropdown();
+                    updateAllReports();
+                    updateDashboard();
+                    
+                    showNotification('Accounts reset to default successfully', 'success');
+                } catch (error) {
+                    console.error('Error resetting accounts:', error);
+                    showNotification('Error saving default accounts', 'error');
+                }
+                
+                hideLoading();
+            }
+        }
+
+        // Export Functions
+        function exportToPDF(reportType) {
+            showLoading();
+            
+            // Create a simplified version for PDF export
+            let content = '';
+            const date = new Date().toLocaleDateString();
+            
+            switch(reportType) {
+                case 'balance-sheet':
+                    content = generateBalanceSheetPDF();
+                    break;
+                case 'trading-account':
+                    content = generateTradingAccountPDF();
+                    break;
+                case 'pnl-statement':
+                    content = generatePnLPDF();
+                    break;
+            }
+            
+            // Create a new window with print-friendly content
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>FinTrack - ${reportType.replace('-', ' ').toUpperCase()}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        h1, h2 { color: #333; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        th { background-color: #f2f2f2; }
+                        .total { font-weight: bold; background-color: #f9f9f9; }
+                    </style>
+                </head>
+                <body>
+                    <h1>FinTrack - Financial Management</h1>
+                    <p>Generated on: ${date}</p>
+                    ${content}
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+                updateLastExportTime();
+                showNotification('PDF export completed!', 'success');
+                hideLoading();
+            }, 500);
+        }
+
+        function exportToCSV(dataType) {
+            showLoading();
+            
+            let csvContent = '';
+            let filename = '';
+            
+            switch(dataType) {
+                case 'transactions':
+                    csvContent = generateTransactionsCSV();
+                    filename = 'transactions.csv';
+                    break;
+                case 'accounts':
+                    csvContent = generateAccountsCSV();
+                    filename = 'accounts.csv';
+                    break;
+            }
+            
+            downloadCSV(csvContent, filename);
+            updateLastExportTime();
+            showNotification('CSV export completed!', 'success');
+            hideLoading();
+        }
+
+        function exportToJSON() {
+            showLoading();
+            
+            const data = {
+                exportDate: new Date().toISOString(),
+                transactions: transactions,
+                accounts: accounts,
+                summary: {
+                    totalTransactions: transactions.length,
+                    totalAccounts: accounts.length,
+                    totalAssets: getAccountBalance('Cash') + getAccountBalance('Bank') + getAccountBalance('Accounts Receivable'),
+                    totalRevenue: Math.abs(getAccountBalance('Revenue')),
+                    totalExpenses: getAccountBalance('Expenses')
+                }
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fintrack-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            updateLastExportTime();
+            showNotification('Complete backup exported!', 'success');
+            hideLoading();
+        }
+
+        // Helper functions for PDF generation
+        function generateBalanceSheetPDF() {
+            const cash = getAccountBalance('Cash');
+            const bank = getAccountBalance('Bank');
+            const ar = getAccountBalance('Accounts Receivable');
+            const inventory = getAccountBalance('Inventory');
+            const equipment = getAccountBalance('Equipment');
+            const totalAssets = cash + bank + ar + inventory + equipment;
+            
+            const ap = Math.abs(getAccountBalance('Accounts Payable'));
+            const revenue = Math.abs(getAccountBalance('Revenue'));
+            const expenses = getAccountBalance('Expenses');
+            const retainedEarnings = revenue - expenses;
+            const totalLiabEquity = ap + retainedEarnings;
+            
+            return `
+                <h2>Balance Sheet</h2>
+                <table>
+                    <tr><th colspan="2">ASSETS</th></tr>
+                    <tr><td>Cash</td><td>₹${cash.toFixed(2)}</td></tr>
+                    <tr><td>Bank</td><td>₹${bank.toFixed(2)}</td></tr>
+                    <tr><td>Accounts Receivable</td><td>₹${ar.toFixed(2)}</td></tr>
+                    <tr><td>Inventory</td><td>₹${inventory.toFixed(2)}</td></tr>
+                    <tr><td>Equipment</td><td>₹${equipment.toFixed(2)}</td></tr>
+                    <tr class="total"><td>Total Assets</td><td>₹${totalAssets.toFixed(2)}</td></tr>
+                </table>
+                <table>
+                    <tr><th colspan="2">LIABILITIES & EQUITY</th></tr>
+                    <tr><td>Accounts Payable</td><td>₹${ap.toFixed(2)}</td></tr>
+                    <tr><td>Retained Earnings</td><td>₹${retainedEarnings.toFixed(2)}</td></tr>
+                    <tr class="total"><td>Total Liabilities & Equity</td><td>₹${totalLiabEquity.toFixed(2)}</td></tr>
+                </table>
+            `;
+        }
+
+        function generateTradingAccountPDF() {
+            const cogs = getAccountBalance('Cost of Goods Sold');
+            const revenue = Math.abs(getAccountBalance('Revenue'));
+            const inventory = Math.max(0, getAccountBalance('Inventory'));
+            const grossProfit = revenue - cogs;
+            
+            return `
+                <h2>Trading Account</h2>
+                <table>
+                    <tr><th>DEBIT</th><th>Amount</th><th>CREDIT</th><th>Amount</th></tr>
+                    <tr><td>Opening Inventory</td><td>₹0.00</td><td>Sales</td><td>₹${revenue.toFixed(2)}</td></tr>
+                    <tr><td>Purchases</td><td>₹${cogs.toFixed(2)}</td><td>Closing Inventory</td><td>₹${inventory.toFixed(2)}</td></tr>
+                    <tr><td>Gross Profit c/d</td><td>₹${grossProfit.toFixed(2)}</td><td></td><td></td></tr>
+                    <tr class="total"><td>Total</td><td>₹${(cogs + grossProfit).toFixed(2)}</td><td>Total</td><td>₹${(revenue + inventory).toFixed(2)}</td></tr>
+                </table>
+            `;
+        }
+
+        function generatePnLPDF() {
+            const revenue = Math.abs(getAccountBalance('Revenue'));
+            const cogs = getAccountBalance('Cost of Goods Sold');
+            const expenses = getAccountBalance('Expenses');
+            const grossProfit = revenue - cogs;
+            const netIncome = grossProfit - expenses;
+            
+            return `
+                <h2>Profit & Loss Statement</h2>
+                <table>
+                    <tr><td>Revenue</td><td>₹${revenue.toFixed(2)}</td></tr>
+                    <tr><td>Cost of Goods Sold</td><td>₹${cogs.toFixed(2)}</td></tr>
+                    <tr class="total"><td>Gross Profit</td><td>₹${grossProfit.toFixed(2)}</td></tr>
+                    <tr><td>Operating Expenses</td><td>₹${expenses.toFixed(2)}</td></tr>
+                    <tr class="total"><td>Net Income</td><td>₹${netIncome.toFixed(2)}</td></tr>
+                </table>
+            `;
+        }
+
+        function generateTransactionsCSV() {
+            let csv = 'Date,Description,Account,Bank Account,Debit,Credit\n';
+            transactions.forEach(t => {
+                csv += `${t.date},"${t.description}","${t.account}","${t.bankAccountName || ''}",${t.debit},${t.credit}\n`;
+            });
+            return csv;
+        }
+
+        function generateAccountsCSV() {
+            let csv = 'Name,Type,Description,Current Balance\n';
+            accounts.forEach(acc => {
+                csv += `"${acc.name}","${acc.type}","${acc.description}",${getAccountBalance(acc.name).toFixed(2)}\n`;
+            });
+            return csv;
+        }
+
+        function downloadCSV(content, filename) {
+            const blob = new Blob([content], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function updateLastExportTime() {
+            const now = new Date().toLocaleString();
+            document.getElementById('lastExportTime').textContent = now;
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a54f87314e1bc2',t:'MTc1NDM4NjU5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
